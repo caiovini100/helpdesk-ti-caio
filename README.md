@@ -1,3 +1,7 @@
+# vídeo mostrando a estrutura do projeto, o encaminhamento pela rota `/ativos` na porta `8000`, o erro `503` ao parar o serviço e a recuperação ao religar:
+
+ https://youtu.be/zhzv3BTaf8E?si=fjpzwPNPh2wH9mup
+
 # HelpDesk TI · versão monolítica
 
 Sistema de chamados de TI (no estilo de um GLPI simplificado), feito em **Python + FastAPI**.
@@ -154,6 +158,3 @@ Todas exigem login, exceto `/auth/login` e `/saude`.
 | POST | `/chamados/{id}/comentarios` | Comenta no chamado | Envolvidos |
 | GET | `/notificacoes` | Minhas notificações | Logado |
 
-# vídeo mostrando a estrutura do projeto, o encaminhamento pela rota `/ativos` na porta `8000`, o erro `503` ao parar o serviço e a recuperação ao religar:
-
- https://youtu.be/zhzv3BTaf8E?si=fjpzwPNPh2wH9mup

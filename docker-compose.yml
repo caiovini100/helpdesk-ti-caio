@@ -1,8 +1,6 @@
 services:
   helpdesk:
     build: .
-    ports:
-      - "127.0.0.1:8000:8000"   # só acessível pelo próprio computador
     env_file:
       - path: .env
         required: false
@@ -11,12 +9,65 @@ services:
     volumes:
       - dados:/dados
     read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
+
+  gateway:
+    build:
+      context: .
+      dockerfile: api_gateway/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      USUARIOS_URL: http://usuarios:8000
+      INVENTARIO_URL: http://inventario:8000
+      CHAMADOS_URL: http://chamados:8000
+      GATEWAY_TIMEOUT_SEGUNDOS: "5.0"
+
+  inventario:
+    build:
+      context: .
+      dockerfile: servico_inventario/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: sqlite:///./dados/inventario.db
+      JWT_SEGREDO: ${JWT_SEGREDO:-}
+    volumes:
+      - dados_inventario:/app/dados
+
+  usuarios:
+    build:
+      context: .
+      dockerfile: servico_usuarios/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: sqlite:///./dados/usuarios.db
+      JWT_SEGREDO: ${JWT_SEGREDO:-}
+    volumes:
+      - dados_usuarios:/app/dados
+
+  chamados:
+    build:
+      context: .
+      dockerfile: servico_chamados/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: sqlite:///./dados/chamados.db
+      USUARIOS_URL: http://usuarios:8000
+      INVENTARIO_URL: http://inventario:8000
+      HTTP_TIMEOUT_SEGUNDOS: "3.0"
+    volumes:
+      - dados_chamados:/app/dados
 
 volumes:
   dados:
+  dados_inventario:
+  dados_usuarios:
+  dados_chamados:
